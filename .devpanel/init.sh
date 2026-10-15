@@ -55,7 +55,7 @@ if [ -z "$(drush status --field=db-status)" ]; then
   if [ -f config/sync/core.extension.yml ]; then
     SI_ARGS=(--existing-config)
   fi
-  # Outside DDEV/dev container, fail immediately on the first install error.
+  # Outside the Drupal Forge dev container (including DDEV), fail immediately on the first install error.
   if [ -z "${DRUPALFORGE_DEVCONTAINER:-}" ]; then
     time drush -n si "${SI_ARGS[@]}"
   else
