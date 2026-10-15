@@ -8,8 +8,8 @@
 </h1>
 
 This repository is a template for creating a Drupal Forge app from a Composer
-project. It performs a clean Drupal install with a default admin password of
-_admin_. __If you want to turn an existing Drupal Forge app into a template,
+project. It performs a clean Drupal install with a random admin password. Log
+in with `ddev drush user:login`. __If you want to turn an existing Drupal Forge app into a template,
 you do not need this.__ The Composer project to create is specified by the
 `PROJECT` environment variable. If `PROJECT` is not defined, it defaults to
 [drupal/recommended-project](https://www.drupal.org/docs/develop/using-composer/starting-a-site-using-drupal-composer-project-templates#s-drupalrecommended-project).
