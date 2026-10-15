@@ -26,6 +26,11 @@ if (!empty($realpath)) {
 if (getenv('DP_HOSTNAME')) {
   $settings['trusted_host_patterns'][] = '^' . preg_quote(getenv('DP_HOSTNAME'), '/') . '$';
 }
+elseif (getenv('DDEV_HOSTNAME')) {
+  foreach (explode(',', getenv('DDEV_HOSTNAME')) as $name) {
+    $settings['trusted_host_patterns'][] = '^' . preg_quote(trim($name), '/') . '$';
+  }
+}
 else {
   $settings['trusted_host_patterns'][] = '.*';
 }
