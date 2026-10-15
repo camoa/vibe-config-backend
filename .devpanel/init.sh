@@ -10,12 +10,6 @@ LOG_FILE="logs/init-$(date +%F-%T).log"
 exec > >(tee $LOG_FILE) 2>&1
 
 TIMEFORMAT=%lR
-# Install regardless of security audit.
-export COMPOSER_NO_AUDIT=1
-export COMPOSER_NO_BLOCKING=1
-# Keep deprecated var for compatibility with Composer versions where
-# COMPOSER_NO_BLOCKING/--no-blocking is not supported yet.
-export COMPOSER_NO_SECURITY_BLOCKING=1
 # For faster performance, don't install dev dependencies.
 export COMPOSER_NO_DEV=1
 
@@ -37,8 +31,7 @@ else
   time source .devpanel/composer_setup.sh
   echo
 fi
-# If update fails, change it to install.
-time composer -n update --no-progress
+time composer -n install --no-progress
 
 #== Create the private files directory.
 if [ ! -d private ]; then
@@ -58,11 +51,15 @@ fi
 echo
 if [ -z "$(drush status --field=db-status)" ]; then
   echo 'Install Drupal.'
+  SI_ARGS=()
+  if [ -f config/sync/core.extension.yml ]; then
+    SI_ARGS=(--existing-config)
+  fi
   # Outside DDEV/dev container, fail immediately on the first install error.
-  if [ -z "${DRUPALFORGE_DEVCONTAINER:-}" ] && [ "${IS_DDEV_PROJECT:-}" != "true" ]; then
-    time drush -n si
+  if [ -z "${DRUPALFORGE_DEVCONTAINER:-}" ]; then
+    time drush -n si "${SI_ARGS[@]}"
   else
-    until time drush -n si; do
+    until time drush -n si "${SI_ARGS[@]}"; do
       :
     done
   fi
@@ -82,10 +79,13 @@ time .devpanel/warm
 time .devpanel/warm /user/login
 
 #== Fix ownership for strict permissions.
-echo
-echo 'Fix ownership for strict permissions.'
-time sudo chmod 2775 -R web/sites/default/files private config/sync
-time sudo chown -R ${APACHE_RUN_USER:=www-data}:${APACHE_RUN_GROUP:=www-data} web/sites/default/files private config/sync
+# Under DDEV the web user is the host user, and www-data ownership would block drush config:export.
+if [ "${IS_DDEV_PROJECT:-}" != "true" ]; then
+  echo
+  echo 'Fix ownership for strict permissions.'
+  time sudo chmod 2775 -R web/sites/default/files private config/sync
+  time sudo chown -R ${APACHE_RUN_USER:=www-data}:${APACHE_RUN_GROUP:=www-data} web/sites/default/files private config/sync
+fi
 
 #== Finish measuring script time.
 INIT_DURATION=$SECONDS
