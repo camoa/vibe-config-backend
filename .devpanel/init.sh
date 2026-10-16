@@ -31,7 +31,7 @@ else
   time source .devpanel/composer_setup.sh
   echo
 fi
-time composer -n install --no-progress
+time composer -n install --no-progress --audit
 
 #== Create the private files directory.
 if [ ! -d private ]; then
