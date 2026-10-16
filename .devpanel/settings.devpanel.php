@@ -36,6 +36,10 @@ else {
 }
 $settings['enable_html5_validation'] = FALSE;
 
+if (getenv('IS_DDEV_PROJECT') === 'true') {
+  $settings['container_yamls'][] = __DIR__ . '/services.cors.yml';
+}
+
 // When running in a development container, trust reverse proxy headers.
 if (getenv('DRUPALFORGE_DEVCONTAINER') && isset($_SERVER['HTTP_X_FORWARDED_HOST'], $_SERVER['REMOTE_ADDR'])) {
   $settings['reverse_proxy'] = TRUE;

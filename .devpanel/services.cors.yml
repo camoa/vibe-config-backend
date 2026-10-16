@@ -1,0 +1,12 @@
+# Core CORS for the local Next.js app. The pattern is required: with one origin and no
+# pattern, stack-cors sends the Allow-Origin header to every origin.
+parameters:
+  cors.config:
+    enabled: true
+    allowedHeaders: ['accept', 'content-type']
+    allowedMethods: ['GET', 'OPTIONS']
+    allowedOrigins: ['http://localhost:3000']
+    allowedOriginsPatterns: ['#^http://localhost:3000$#']
+    exposedHeaders: false
+    maxAge: 600
+    supportsCredentials: false
