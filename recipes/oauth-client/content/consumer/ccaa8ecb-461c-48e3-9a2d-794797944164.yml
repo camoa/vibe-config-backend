@@ -1,0 +1,53 @@
+_meta:
+  version: '1.0'
+  entity_type: consumer
+  uuid: ccaa8ecb-461c-48e3-9a2d-794797944164
+  default_langcode: en
+default:
+  owner_id:
+    -
+      target_id: 0
+  client_id:
+    -
+      value: nextjs
+  label:
+    -
+      value: 'Next.js app'
+  third_party:
+    -
+      value: true
+  is_default:
+    -
+      value: false
+  status:
+    -
+      value: true
+  grant_types:
+    -
+      value: authorization_code
+    -
+      value: refresh_token
+  confidential:
+    -
+      value: false
+  redirect:
+    -
+      value: 'http://localhost:3000/api/auth/callback'
+  access_token_expiration:
+    -
+      value: 300
+  refresh_token_expiration:
+    -
+      value: 1209600
+  pkce:
+    -
+      value: true
+  automatic_authorization:
+    -
+      value: true
+  remember_approval:
+    -
+      value: true
+  authorization_code_scopes:
+    -
+      scope_id: authenticated

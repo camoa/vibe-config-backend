@@ -1,0 +1,6 @@
+name: 'OAuth client'
+description: 'Creates the nextjs public OAuth client (authorization code with PKCE, no secret).'
+type: 'Site'
+install:
+  - consumers
+  - simple_oauth

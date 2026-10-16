@@ -77,6 +77,18 @@ else
   time drush -n updb
 fi
 
+#== Create the OAuth signing keys and the nextjs client.
+# generate-keys deletes existing keys in its folder, so run it only when they are absent.
+if [ ! -f /var/www/html/private/oauth/private.key ]; then
+  echo
+  echo 'Generate the OAuth signing keys.'
+  mkdir -p private/oauth
+  time drush simple-oauth:generate-keys /var/www/html/private/oauth
+fi
+echo
+echo 'Apply the oauth-client recipe.'
+time drush recipe ../recipes/oauth-client
+
 #== Warm up caches.
 echo
 echo 'Run cron.'
