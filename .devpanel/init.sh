@@ -106,6 +106,7 @@ if [ "${IS_DDEV_PROJECT:-}" != "true" ]; then
   echo 'Fix ownership for strict permissions.'
   time sudo chmod 2775 -R web/sites/default/files private config/sync
   time sudo chown -R ${APACHE_RUN_USER:=www-data}:${APACHE_RUN_GROUP:=www-data} web/sites/default/files private config/sync
+  time sudo chmod 600 private/oauth/private.key private/oauth/public.key
 fi
 
 #== Finish measuring script time.
