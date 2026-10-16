@@ -7,6 +7,7 @@ dependencies:
   module:
     - file
     - filter
+    - simple_oauth
     - system
 _core:
   default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
@@ -17,4 +18,5 @@ is_admin: false
 permissions:
   - 'access content'
   - 'delete own files'
+  - 'grant simple_oauth codes'
   - 'use text format basic_html'
