@@ -5,8 +5,8 @@
 /logs/*
 !/logs/README.md
 /private/
-/recipes/
-!/recipes/oauth-client
+/recipes/*
+!/recipes/oauth-client/
 /vendor/
 /web/
 /config/sync/.htaccess
