@@ -1,0 +1,19 @@
+uuid: ce6159b1-2f30-4d88-a109-edb5bc965824
+langcode: en
+status: true
+dependencies: {  }
+id: authenticated
+name: authenticated
+description: 'Access as the signed-in user, with the authenticated role permissions.'
+grant_types:
+  authorization_code:
+    status: true
+    description: 'Authorization code'
+  refresh_token:
+    status: true
+    description: 'Refresh token'
+umbrella: false
+parent: null
+granularity_id: role
+granularity_configuration:
+  role: authenticated

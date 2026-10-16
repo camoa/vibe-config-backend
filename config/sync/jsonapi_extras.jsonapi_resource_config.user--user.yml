@@ -1,0 +1,11 @@
+uuid: 68e9faf7-f29d-4ff1-b20a-bdb3db16405a
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user--user
+disabled: true
+path: user/user
+resourceType: user--user
+resourceFields: {  }
