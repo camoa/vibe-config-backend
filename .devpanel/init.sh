@@ -34,7 +34,7 @@ fi
 time composer -n install --no-progress
 # Report security advisories without stopping the start.
 if ! composer -n audit --locked; then
-  echo 'WARNING: security advisories found; run composer audit'
+  echo 'WARNING: composer audit reported security advisories or abandoned packages; run composer audit'
 fi
 
 #== Create the private files directory.
@@ -67,6 +67,10 @@ if [ -z "$(drush status --field=db-status)" ]; then
       :
     done
   fi
+elif [ "$(drush status --field=bootstrap)" != 'Successful' ]; then
+  # A failed install can leave tables behind; updb would report success on a broken site.
+  echo 'ERROR: the database has tables but Drupal does not bootstrap, likely a failed install. Recover with: ddev drush sql:drop -y && ddev restart'
+  exit 1
 else
   echo 'Update database.'
   time drush -n updb
