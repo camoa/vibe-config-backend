@@ -67,9 +67,10 @@ if [ -z "$(drush status --field=db-status)" ]; then
       :
     done
   fi
-elif [ "$(drush status --field=bootstrap)" != 'Successful' ]; then
-  # A failed install can leave tables behind; updb would report success on a broken site.
-  echo 'ERROR: the database has tables but Drupal does not bootstrap, likely a failed install. Recover with: ddev drush sql:drop -y && ddev restart'
+elif [ "$(drush state:get install_task 2>/dev/null)" != 'done' ]; then
+  # A failed install can leave tables behind, and drush still reports a
+  # successful bootstrap; the installer sets install_task to done only at the end.
+  echo 'ERROR: the database has tables but the Drupal install did not finish. Recover with: ddev drush sql:drop -y && ddev restart'
   exit 1
 else
   echo 'Update database.'
