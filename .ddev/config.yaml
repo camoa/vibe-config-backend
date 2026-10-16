@@ -32,3 +32,4 @@ web_environment:
     - COMPOSER_HOME=/home/www/.config/composer
     - DP_AI_VIRTUAL_KEY=
 corepack_enable: false
+fail_on_hook_fail: true
