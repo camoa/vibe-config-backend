@@ -31,7 +31,11 @@ else
   time source .devpanel/composer_setup.sh
   echo
 fi
-time composer -n install --no-progress --audit
+time composer -n install --no-progress
+# Report security advisories without stopping the start.
+if ! composer -n audit --locked; then
+  echo 'WARNING: security advisories found; run composer audit'
+fi
 
 #== Create the private files directory.
 if [ ! -d private ]; then
