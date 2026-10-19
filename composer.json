@@ -1,5 +1,5 @@
 {
-    "name": "camoa/vibe-config-drupal-backend",
+    "name": "camoa/vibe-config-backend",
     "description": "Drupal backend template for a Next.js app: read-only JSON:API and OAuth login",
     "type": "project",
     "license": "GPL-2.0-or-later",
