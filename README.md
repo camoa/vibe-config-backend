@@ -1,30 +1,61 @@
-# Vibe config Drupal backend
+# vibe-config-backend
 
-A Drupal site that serves as the backend of a Next.js app: it holds the data, and people sign in
-to the app with their Drupal account. It runs locally with [DDEV](https://ddev.com) only, for now.
+The backend half of a Next.js app: it holds your data, serves it to the app through an API, and
+signs people in to the app. It comes with an admin screen where people who do not code manage
+content. You do not set it up by hand. The `backend-setup` skill from
+[camoa/vibe-config](https://github.com/camoa/vibe-config) creates it, and your AI agent configures
+it from there. It runs locally with [DDEV](https://ddev.com) only, for now.
+
+## What runs underneath
+
+The site is [Drupal](https://www.drupal.org), a mature open-source CMS and framework. Everything
+this template sets up is Drupal configuration and contributed modules, with no custom code. The
+configuration lives as files in `config/sync`, so your agent can read it, change it and commit it
+like code.
 
 ## Start it
 
-Use the `backend-setup` skill from [camoa/vibe-config-drupal](https://github.com/camoa/vibe-config-drupal).
+Use the `backend-setup` skill from [camoa/vibe-config](https://github.com/camoa/vibe-config).
 Your coding agent clones this template into a new folder and runs `ddev start`. The first start
 installs Drupal from the configuration in `config/sync`, so no manual step is needed. Log in as
 the administrator with `ddev drush user:login`.
 
+## What it uses
+
+| Piece | What it does for you |
+|---|---|
+| Drupal core 11.4.10 | The site itself: content, accounts, roles and the admin screens. |
+| [Simple OAuth](https://www.drupal.org/project/simple_oauth) 6.1.1 | Lets people sign in to your app with their account on this site. |
+| [Consumers](https://www.drupal.org/project/consumers) 1.24.0 | Records your app, `nextjs`, as a client allowed to ask for sign-in. |
+| [JSON:API Extras](https://www.drupal.org/project/jsonapi_extras) 3.28.0 | Switches off parts of the API that should not be public. |
+| JSON:API (core module) | Serves the site's content to your app at `/jsonapi`. |
+| Node, Taxonomy, File and Image (core modules) | Content items, tags, uploaded files and image sizes. |
+| Field UI and Views UI (core modules) | Admin screens to add fields to content and to build lists. |
+| Claro (core admin theme) | The look of the admin screens. |
+| Standard install profile | Creates the Article content type, the Tags vocabulary and a Content editor role. |
+| `recipes/oauth-client` | Creates the `nextjs` sign-in client. Every start applies it. |
+| Drush 13.8.0 | The command-line tool your agent uses to run the site. |
+
+Article is the content type to start from.
+
 ## What it sets up
 
-- **Read-only JSON:API** at `/jsonapi`. Writes through the API are refused. Article is the
-  content type to start from.
-- **OAuth login** with [Simple OAuth](https://www.drupal.org/project/simple_oauth). A public
-  client, `nextjs`, uses the authorization code flow with PKCE and has no secret. Its redirect
-  is `http://localhost:3000/api/auth/callback`, and it asks for the `authenticated` scope.
-  Endpoints: `/oauth/authorize`, `/oauth/token` (code and refresh grants) and `/oauth/userinfo`.
-  The signing keys are created on the first start in `private/oauth`, outside the web root, and
-  are never committed.
-- **Closed to anonymous visitors.** Without a token, article, term and file lists come back
-  empty, and single items answer 403. Resources that Drupal shows without the "access content"
-  permission are switched off for everyone: users, custom blocks, block placements, menus, date
-  formats and OAuth token types. The app reads the signed-in person's name from `/oauth/userinfo`.
-- **CORS** for `http://localhost:3000`, under DDEV only.
+- **Read-only API.** JSON:API at `/jsonapi` answers reads and refuses writes.
+- **Sign-in.** The `nextjs` client is public, has no secret, and uses the authorization code flow
+  with PKCE. Its redirect is `http://localhost:3000/api/auth/callback`, and it asks for the
+  `authenticated` scope. An access token lasts 300 seconds, a refresh token 14 days. Endpoints:
+  `/oauth/authorize`, `/oauth/token` (code and refresh grants) and `/oauth/userinfo`. The app
+  reads the signed-in person's name from `/oauth/userinfo`.
+- **Visitors see nothing.** Without a token, article, term and file lists come back empty, and
+  single items answer 403. Only the administrator creates accounts.
+- **The user list is hidden.** The API's users resource is switched off for everyone.
+- **Five more resources switched off.** Drupal shows these without the "access content"
+  permission, so they are off for everyone: custom blocks, block placements, menus, date formats
+  and OAuth token types.
+- **Keys and salt per site.** The first start creates this site's own OAuth signing keys in
+  `private/oauth` and its own hash salt in `private/hash_salt.txt`, outside the web root. Neither
+  is committed.
+- **CORS** for `http://localhost:3000`, under DDEV only, for reads (`GET` and `OPTIONS`).
 
 ## Licence
 
