@@ -1,0 +1,11 @@
+uuid: 3500a023-3035-46fe-86e4-f69e707f4274
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+id: menu--menu
+disabled: true
+path: menu/menu
+resourceType: menu--menu
+resourceFields: {  }

@@ -1,0 +1,11 @@
+uuid: 3216ba45-2a56-422b-a7c5-e93c812857b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.basic
+id: block_content--basic
+disabled: true
+path: block_content/basic
+resourceType: block_content--basic
+resourceFields: {  }

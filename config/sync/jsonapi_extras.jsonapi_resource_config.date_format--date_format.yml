@@ -1,0 +1,9 @@
+uuid: 5161fe84-3749-4e0b-8172-3004a1d68305
+langcode: en
+status: true
+dependencies: {  }
+id: date_format--date_format
+disabled: true
+path: date_format/date_format
+resourceType: date_format--date_format
+resourceFields: {  }
