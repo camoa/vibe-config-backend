@@ -1,0 +1,11 @@
+uuid: cfbaa929-ac1c-4f89-a3de-611b5d67ed93
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+id: block--block
+disabled: true
+path: block/block
+resourceType: block--block
+resourceFields: {  }

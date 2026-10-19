@@ -21,8 +21,9 @@ the administrator with `ddev drush user:login`.
   The signing keys are created on the first start in `private/oauth`, outside the web root, and
   are never committed.
 - **Closed to anonymous visitors.** Without a token, article, term and file lists come back
-  empty, and single items answer 403. The user resource is switched off for everyone. The app
-  reads the signed-in person's name from `/oauth/userinfo`.
+  empty, and single items answer 403. Resources that Drupal shows without the "access content"
+  permission are switched off for everyone: users, custom blocks, block placements, menus, date
+  formats and OAuth token types. The app reads the signed-in person's name from `/oauth/userinfo`.
 - **CORS** for `http://localhost:3000`, under DDEV only.
 
 ## Licence

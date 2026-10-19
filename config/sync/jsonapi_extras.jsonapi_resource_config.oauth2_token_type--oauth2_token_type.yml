@@ -1,0 +1,11 @@
+uuid: cb4cd555-ff23-4352-b230-c184476770e1
+langcode: en
+status: true
+dependencies:
+  module:
+    - simple_oauth
+id: oauth2_token_type--oauth2_token_type
+disabled: true
+path: oauth2_token_type/oauth2_token_type
+resourceType: oauth2_token_type--oauth2_token_type
+resourceFields: {  }
