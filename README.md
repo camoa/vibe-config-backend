@@ -1,67 +1,32 @@
-<h1>
-  <a href="https://www.drupalforge.org/">
-    <img src="drupalforge.svg" alt="Drupal Forge" height="100px" />
-  </a>
-  <br />
-  <br />
-  Starter Template
-</h1>
+# Vibe config Drupal backend
 
-This repository is a template for creating a Drupal Forge app from a Composer
-project. It performs a clean Drupal install with a random admin password. Log
-in with `ddev drush user:login`. __If you want to turn an existing Drupal Forge app into a template,
-you do not need this.__ The Composer project to create is specified by the
-`PROJECT` environment variable. If `PROJECT` is not defined, it defaults to
-[drupal/recommended-project](https://www.drupal.org/docs/develop/using-composer/starting-a-site-using-drupal-composer-project-templates#s-drupalrecommended-project).
-- You can set a different default value for `PROJECT` in
-  [.devpanel/composer_setup.sh](.devpanel/composer_setup.sh#L10).
-- To skip creating a project with Composer, add your own `composer.json` to the
-  repository root.
+A Drupal site that serves as the backend of a Next.js app: it holds the data, and people sign in
+to the app with their Drupal account. It runs locally with [DDEV](https://ddev.com) only, for now.
 
+## Start it
 
-## How to run this template
+Use the `backend-setup` skill from [camoa/vibe-config-drupal](https://github.com/camoa/vibe-config-drupal).
+Your coding agent clones this template into a new folder and runs `ddev start`. The first start
+installs Drupal from the configuration in `config/sync`, so no manual step is needed. Log in as
+the administrator with `ddev drush user:login`.
 
-- This repository is optimized for fast deployment with
-  [DevPanel](https://www.devpanel.com). DevPanel deployment files are in the
-  [`.devpanel`](.devpanel) directory. You can add the `.devpanel` directory
-  from this repository to an existing repository.
-- You can run this repository with any tool that supports
-  [dev containers](https://containers.dev/supporting).
-- This repository is also configured to run with [DDEV](https://ddev.com).
+## What it sets up
 
+- **Read-only JSON:API** at `/jsonapi`. Writes through the API are refused. Article is the
+  content type to start from.
+- **OAuth login** with [Simple OAuth](https://www.drupal.org/project/simple_oauth). A public
+  client, `nextjs`, uses the authorization code flow with PKCE and has no secret. Its redirect
+  is `http://localhost:3000/api/auth/callback`, and it asks for the `authenticated` scope.
+  Endpoints: `/oauth/authorize`, `/oauth/token` (code and refresh grants) and `/oauth/userinfo`.
+  The signing keys are created on the first start in `private/oauth`, outside the web root, and
+  are never committed.
+- **Closed to anonymous visitors.** Without a token, article, term and file lists come back
+  empty, and single items answer 403. The user resource is switched off for everyone. The app
+  reads the signed-in person's name from `/oauth/userinfo`.
+- **CORS** for `http://localhost:3000`, under DDEV only.
 
-## Publishing a quick start image
+## Licence
 
-For faster deployment, go to the [Actions](../../actions) tab in GitHub after
-you create a new repository from this template and add a workflow that
-pre-deploys your template in a Docker image, reducing the time needed to launch
-a site.
-- If your repository is in the Drupal Forge
-  [GitHub organization](https://github.com/drupalforge), the Drupal Forge
-  _Docker build and push template_ can set up the workflow for you. The
-  workflow will generate a new Docker image whenever a commit is pushed to the
-  `main` or `test/*` branches. Your images will be in the Drupal Forge
-  [Docker Hub account](https://hub.docker.com/u/drupalforge).
-- Otherwise, set up your own workflow with the
-  _[Drupal Forge Docker Publish](https://github.com/marketplace/actions/drupal-forge-docker-publish)_
-  action. It includes a reusable workflow you can call from your workflow. This
-  is how the reusable workflow is used in the Drupal Forge _Docker build and
-  push template_:
+GPL-2.0-or-later. See [LICENSE](LICENSE).
 
-  ```yaml
-  name: Docker build and push template
-  on:
-    push:
-      branches:
-        - main
-        - test/*
-    workflow_dispatch:
-  jobs:
-    build-application:
-      uses: drupalforge/docker_publish_action/.github/workflows/docker-publish.yml@main
-      with:
-        dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
-      secrets:
-        dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
-        dp_ai_virtual_key: ${{ secrets.DP_AI_VIRTUAL_KEY }}
-  ```
+Started from drupalforge/starter_template (MIT). See [LICENSE-starter-template.md](LICENSE-starter-template.md).
