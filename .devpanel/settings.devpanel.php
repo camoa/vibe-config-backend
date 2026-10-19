@@ -14,14 +14,15 @@ $databases['default']['default']['host'] = getenv('DB_HOST');
 $databases['default']['default']['port'] = getenv('DB_PORT');
 $databases['default']['default']['driver'] = getenv('DB_DRIVER');
 $databases['default']['default']['isolation_level'] = 'READ COMMITTED';
-if (empty($settings['hash_salt'])) {
-  $settings['hash_salt'] = hash('sha256', serialize($databases));
-}
 $settings['config_sync_directory'] ??= '../config/sync';
 $settings['file_private_path'] ??= $app_root . '/../private';
 $realpath = realpath($settings['file_private_path']);
 if (!empty($realpath)) {
   $settings['file_private_path'] = $realpath;
+}
+$hash_salt_file = $settings['file_private_path'] . '/hash_salt.txt';
+if (empty($settings['hash_salt']) && is_readable($hash_salt_file)) {
+  $settings['hash_salt'] = trim(file_get_contents($hash_salt_file));
 }
 $config['simple_oauth.settings']['public_key'] = $settings['file_private_path'] . '/oauth/public.key';
 $config['simple_oauth.settings']['private_key'] = $settings['file_private_path'] . '/oauth/private.key';
