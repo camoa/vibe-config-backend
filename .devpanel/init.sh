@@ -10,12 +10,6 @@ LOG_FILE="logs/init-$(date +%F-%T).log"
 exec > >(tee $LOG_FILE) 2>&1
 
 TIMEFORMAT=%lR
-# Install regardless of security audit.
-export COMPOSER_NO_AUDIT=1
-export COMPOSER_NO_BLOCKING=1
-# Keep deprecated var for compatibility with Composer versions where
-# COMPOSER_NO_BLOCKING/--no-blocking is not supported yet.
-export COMPOSER_NO_SECURITY_BLOCKING=1
 # For faster performance, don't install dev dependencies.
 export COMPOSER_NO_DEV=1
 
@@ -37,8 +31,11 @@ else
   time source .devpanel/composer_setup.sh
   echo
 fi
-# If update fails, change it to install.
-time composer -n update --no-progress
+time composer -n install --no-progress
+# Report security advisories without stopping the start.
+if ! composer -n audit --locked; then
+  echo 'WARNING: composer audit reported security advisories or abandoned packages; run composer audit'
+fi
 
 #== Create the private files directory.
 if [ ! -d private ]; then
@@ -58,18 +55,39 @@ fi
 echo
 if [ -z "$(drush status --field=db-status)" ]; then
   echo 'Install Drupal.'
-  # Outside DDEV/dev container, fail immediately on the first install error.
-  if [ -z "${DRUPALFORGE_DEVCONTAINER:-}" ] && [ "${IS_DDEV_PROJECT:-}" != "true" ]; then
-    time drush -n si
+  SI_ARGS=()
+  if [ -f config/sync/core.extension.yml ]; then
+    SI_ARGS=(--existing-config)
+  fi
+  # Outside the Drupal Forge dev container (including DDEV), fail immediately on the first install error.
+  if [ -z "${DRUPALFORGE_DEVCONTAINER:-}" ]; then
+    time drush -n si "${SI_ARGS[@]}"
   else
-    until time drush -n si; do
+    until time drush -n si "${SI_ARGS[@]}"; do
       :
     done
   fi
+elif [ "$(drush state:get install_task 2>/dev/null)" != 'done' ]; then
+  # A failed install can leave tables behind, and drush still reports a
+  # successful bootstrap; the installer sets install_task to done only at the end.
+  echo 'ERROR: the database has tables but the Drupal install did not finish. Recover with: ddev drush sql:drop -y && ddev restart'
+  exit 1
 else
   echo 'Update database.'
   time drush -n updb
 fi
+
+#== Create the OAuth signing keys and the nextjs client.
+# generate-keys deletes existing keys in its folder, so run it only when they are absent.
+if [ ! -f /var/www/html/private/oauth/private.key ]; then
+  echo
+  echo 'Generate the OAuth signing keys.'
+  mkdir -p private/oauth
+  time drush simple-oauth:generate-keys /var/www/html/private/oauth
+fi
+echo
+echo 'Apply the oauth-client recipe.'
+time drush recipe ../recipes/oauth-client
 
 #== Warm up caches.
 echo
@@ -82,10 +100,14 @@ time .devpanel/warm
 time .devpanel/warm /user/login
 
 #== Fix ownership for strict permissions.
-echo
-echo 'Fix ownership for strict permissions.'
-time sudo chmod 2775 -R web/sites/default/files private config/sync
-time sudo chown -R ${APACHE_RUN_USER:=www-data}:${APACHE_RUN_GROUP:=www-data} web/sites/default/files private config/sync
+# Under DDEV the web user is the host user, and www-data ownership would block drush config:export.
+if [ "${IS_DDEV_PROJECT:-}" != "true" ]; then
+  echo
+  echo 'Fix ownership for strict permissions.'
+  time sudo chmod 2775 -R web/sites/default/files private config/sync
+  time sudo chown -R ${APACHE_RUN_USER:=www-data}:${APACHE_RUN_GROUP:=www-data} web/sites/default/files private config/sync
+  time sudo chmod 600 private/oauth/private.key private/oauth/public.key
+fi
 
 #== Finish measuring script time.
 INIT_DURATION=$SECONDS

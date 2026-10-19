@@ -23,13 +23,24 @@ $realpath = realpath($settings['file_private_path']);
 if (!empty($realpath)) {
   $settings['file_private_path'] = $realpath;
 }
+$config['simple_oauth.settings']['public_key'] = '/var/www/html/private/oauth/public.key';
+$config['simple_oauth.settings']['private_key'] = '/var/www/html/private/oauth/private.key';
 if (getenv('DP_HOSTNAME')) {
   $settings['trusted_host_patterns'][] = '^' . preg_quote(getenv('DP_HOSTNAME'), '/') . '$';
+}
+elseif (getenv('DDEV_HOSTNAME')) {
+  foreach (explode(',', getenv('DDEV_HOSTNAME')) as $name) {
+    $settings['trusted_host_patterns'][] = '^' . preg_quote(trim($name), '/') . '$';
+  }
 }
 else {
   $settings['trusted_host_patterns'][] = '.*';
 }
 $settings['enable_html5_validation'] = FALSE;
+
+if (getenv('IS_DDEV_PROJECT') === 'true') {
+  $settings['container_yamls'][] = __DIR__ . '/services.cors.yml';
+}
 
 // When running in a development container, trust reverse proxy headers.
 if (getenv('DRUPALFORGE_DEVCONTAINER') && isset($_SERVER['HTTP_X_FORWARDED_HOST'], $_SERVER['REMOTE_ADDR'])) {
