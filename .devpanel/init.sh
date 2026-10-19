@@ -79,11 +79,12 @@ fi
 
 #== Create the OAuth signing keys and the nextjs client.
 # generate-keys deletes existing keys in its folder, so run it only when they are absent.
-if [ ! -f /var/www/html/private/oauth/private.key ]; then
+OAUTH_KEY_DIR="$APP_ROOT/private/oauth"
+if [ ! -f "$OAUTH_KEY_DIR/private.key" ]; then
   echo
   echo 'Generate the OAuth signing keys.'
-  mkdir -p private/oauth
-  time drush simple-oauth:generate-keys /var/www/html/private/oauth
+  mkdir -p "$OAUTH_KEY_DIR"
+  time drush simple-oauth:generate-keys "$OAUTH_KEY_DIR"
 fi
 echo
 echo 'Apply the oauth-client recipe.'
@@ -106,7 +107,7 @@ if [ "${IS_DDEV_PROJECT:-}" != "true" ]; then
   echo 'Fix ownership for strict permissions.'
   time sudo chmod 2775 -R web/sites/default/files private config/sync
   time sudo chown -R ${APACHE_RUN_USER:=www-data}:${APACHE_RUN_GROUP:=www-data} web/sites/default/files private config/sync
-  time sudo chmod 600 private/oauth/private.key private/oauth/public.key
+  time sudo chmod 600 "$OAUTH_KEY_DIR/private.key" "$OAUTH_KEY_DIR/public.key"
 fi
 
 #== Finish measuring script time.

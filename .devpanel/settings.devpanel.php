@@ -23,8 +23,8 @@ $realpath = realpath($settings['file_private_path']);
 if (!empty($realpath)) {
   $settings['file_private_path'] = $realpath;
 }
-$config['simple_oauth.settings']['public_key'] = '/var/www/html/private/oauth/public.key';
-$config['simple_oauth.settings']['private_key'] = '/var/www/html/private/oauth/private.key';
+$config['simple_oauth.settings']['public_key'] = $settings['file_private_path'] . '/oauth/public.key';
+$config['simple_oauth.settings']['private_key'] = $settings['file_private_path'] . '/oauth/private.key';
 if (getenv('DP_HOSTNAME')) {
   $settings['trusted_host_patterns'][] = '^' . preg_quote(getenv('DP_HOSTNAME'), '/') . '$';
 }
