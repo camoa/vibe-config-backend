@@ -28,6 +28,8 @@ the administrator with `ddev drush user:login`.
 | [Simple OAuth](https://www.drupal.org/project/simple_oauth) 6.1.1 | Lets people sign in to your app with their account on this site. |
 | [Consumers](https://www.drupal.org/project/consumers) 1.24.0 | Records your app, `nextjs`, as a client allowed to ask for sign-in. |
 | [JSON:API Extras](https://www.drupal.org/project/jsonapi_extras) 3.28.0 | Switches off parts of the API that should not be public. |
+| [JSON:API Menu Items](https://www.drupal.org/project/jsonapi_menu_items) 1.2.8 | Serves a menu's entries to your app at `/jsonapi/menu_items/{menu}`. |
+| [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources) 1.8.0 | Needed by JSON:API Menu Items to add its endpoint. |
 | JSON:API (core module) | Serves the site's content to your app at `/jsonapi`. |
 | Node, Taxonomy, File and Image (core modules) | Content items, tags, uploaded files and image sizes. |
 | Field UI and Views UI (core modules) | Admin screens to add fields to content and to build lists. |
@@ -46,8 +48,11 @@ Article is the content type to start from.
   `authenticated` scope. An access token lasts 300 seconds, a refresh token 14 days. Endpoints:
   `/oauth/authorize`, `/oauth/token` (code and refresh grants) and `/oauth/userinfo`. The app
   reads the signed-in person's name from `/oauth/userinfo`.
-- **Visitors see nothing.** Without a token, article, term and file lists come back empty, and
-  single items answer 403. Only the administrator creates accounts.
+- **Visitors see no content.** Without a token, article, term and file lists come back empty,
+  and single items answer 403. Only the administrator creates accounts.
+- **Menus for your app.** The app reads a menu's entries with `GET /jsonapi/menu_items/main` and
+  its Bearer token. Visitors without a token can read the menu entries that point to public pages
+  or to outside sites, such as Home. They never see entries that point to content.
 - **The user list is hidden.** The API's users resource is switched off for everyone.
 - **Five more resources switched off.** Drupal shows these without the "access content"
   permission, so they are off for everyone: custom blocks, block placements, menus, date formats
