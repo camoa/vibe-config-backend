@@ -7,7 +7,7 @@ additional_hostnames: []
 additional_fqdns: []
 database:
     type: mysql
-    version: "8.0"
+    version: "8.4"
 hooks:
     post-start:
         # Set up debugging.

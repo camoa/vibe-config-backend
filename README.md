@@ -24,19 +24,19 @@ the administrator with `ddev drush user:login`.
 
 | Piece | What it does for you |
 |---|---|
-| Drupal core 11.4.10 | The site itself: content, accounts, roles and the admin screens. |
-| [Simple OAuth](https://www.drupal.org/project/simple_oauth) 6.1.1 | Lets people sign in to your app with their account on this site. |
+| Drupal core 11.4.14 | The site itself: content, accounts, roles and the admin screens. |
+| [Simple OAuth](https://www.drupal.org/project/simple_oauth) 6.1.5 | Lets people sign in to your app with their account on this site. |
 | [Consumers](https://www.drupal.org/project/consumers) 1.24.0 | Records your app, `nextjs`, as a client allowed to ask for sign-in. |
 | [JSON:API Extras](https://www.drupal.org/project/jsonapi_extras) 3.28.0 | Switches off parts of the API that should not be public. |
-| [JSON:API Menu Items](https://www.drupal.org/project/jsonapi_menu_items) 1.2.8 | Serves a menu's entries to your app at `/jsonapi/menu_items/{menu}`. |
-| [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources) 1.8.0 | Needed by JSON:API Menu Items to add its endpoint. |
+| [JSON:API Menu Items](https://www.drupal.org/project/jsonapi_menu_items) 1.2.9 | Serves a menu's entries to your app at `/jsonapi/menu_items/{menu}`. |
+| [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources) 1.9.0 | Needed by JSON:API Menu Items to add its endpoint. |
 | JSON:API (core module) | Serves the site's content to your app at `/jsonapi`. |
 | Node, Taxonomy, File and Image (core modules) | Content items, tags, uploaded files and image sizes. |
 | Field UI and Views UI (core modules) | Admin screens to add fields to content and to build lists. |
 | Claro (core admin theme) | The look of the admin screens. |
 | Standard install profile | Creates the Article content type, the Tags vocabulary and a Content editor role. |
 | `recipes/oauth-client` | Creates the `nextjs` sign-in client. Every start applies it. |
-| Drush 13.8.0 | The command-line tool your agent uses to run the site. |
+| Drush 13.8.1 | The command-line tool your agent uses to run the site. |
 
 Article is the content type to start from.
 
@@ -61,6 +61,18 @@ Article is the content type to start from.
   `private/oauth` and its own hash salt in `private/hash_salt.txt`, outside the web root. Neither
   is committed.
 - **CORS** for `http://localhost:3000`, under DDEV only, for reads (`GET` and `OPTIONS`).
+
+## A site made from v0.1.1
+
+v0.1.2 moves the database from MySQL 8.0 to 8.4. A new site needs nothing. A site you made from
+v0.1.1 keeps MySQL 8.0 until you pull this change. Before you pull it, save the database:
+
+1. `ddev export-db --file=db.sql.gz`
+2. `ddev delete --omit-snapshot`
+3. Pull v0.1.2, then `ddev start`.
+4. `ddev import-db --file=db.sql.gz`
+
+Snapshots taken on MySQL 8.0 do not restore on 8.4.
 
 ## Licence
 
