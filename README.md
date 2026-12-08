@@ -62,6 +62,18 @@ Article is the content type to start from.
   is committed.
 - **CORS** for `http://localhost:3000`, under DDEV only, for reads (`GET` and `OPTIONS`).
 
+## A site made from v0.1.1
+
+v0.1.2 moves the database from MySQL 8.0 to 8.4. A new site needs nothing. A site you made from
+v0.1.1 keeps MySQL 8.0 until you pull this change. Before you pull it, save the database:
+
+1. `ddev export-db --file=db.sql.gz`
+2. `ddev delete --omit-snapshot`
+3. Pull v0.1.2, then `ddev start`.
+4. `ddev import-db --file=db.sql.gz`
+
+Snapshots taken on MySQL 8.0 do not restore on 8.4.
+
 ## Licence
 
 GPL-2.0-or-later. See [LICENSE](LICENSE).
