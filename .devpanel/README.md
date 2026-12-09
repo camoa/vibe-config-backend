@@ -8,8 +8,9 @@ Files in the `.devpanel` directory control DevPanel deployment for this app.
   /scripts/apache-start.sh before Apache starts.
 - [`init.sh`](init.sh): Startup. Installs the site from config/sync on the first start.
   Supporting files:
-  - [`composer_setup.sh`](composer_setup.sh): Generates composer.json and
-    composer.lock files. Not needed if you supply these files yourself.
+  - [`composer_setup.sh`](composer_setup.sh): Generates composer.json. Not
+    needed if you supply it yourself, as this template does. The first
+    `composer install` writes composer.lock.
   - [`settings.devpanel.php`](settings.devpanel.php): Settings for running
     Drupal as a DevPanel app.
   - [`drupal-settings.patch`](drupal-settings.patch): Patch for settings.php
