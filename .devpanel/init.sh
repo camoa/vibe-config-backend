@@ -75,6 +75,10 @@ if [ -z "$(drush status --field=db-status)" ]; then
       :
     done
   fi
+  # Only on install, so a Home link the person deletes stays deleted.
+  echo
+  echo 'Apply the main-menu recipe.'
+  time drush recipe ../recipes/main-menu
 elif [ "$(drush state:get install_task 2>/dev/null)" != 'done' ]; then
   # A failed install can leave tables behind, and drush still reports a
   # successful bootstrap; the installer sets install_task to done only at the end.

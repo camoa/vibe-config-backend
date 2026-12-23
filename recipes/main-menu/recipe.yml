@@ -1,0 +1,5 @@
+name: 'Main menu'
+description: 'Adds the Home link to the main menu.'
+type: 'Site'
+install:
+  - menu_link_content

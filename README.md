@@ -40,7 +40,8 @@ The versions named here are minimums. A new site gets the latest compatible rele
 | Node, Taxonomy, File and Image (core modules) | Content items, tags, uploaded files and image sizes. |
 | Field UI and Views UI (core modules) | Admin screens to add fields to content and to build lists. |
 | Claro (core admin theme) | The look of the admin screens. |
-| Standard install profile | Creates the Article content type, the Tags vocabulary and a Content editor role. |
+| Minimal install profile, with the configuration in `config/sync` | Creates the Article content type, the Tags vocabulary and a Content editor role. |
+| `recipes/main-menu` | Adds the Home link to the main menu. Only the first start applies it. |
 | `recipes/oauth-client` | Creates the `nextjs` sign-in client. Every start applies it. |
 | Drush 13.8.1 or later | The command-line tool your agent uses to run the site. |
 
