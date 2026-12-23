@@ -59,7 +59,7 @@ Article is the content type to start from.
   and single items answer 403.
 - **Accounts.** By default only the administrator creates accounts. The app-access skill can
   open sign-up, with or without the administrator's approval. The sign-up form asks for a user
-  name and an email address only, and a profile picture is limited to 2 MB.
+  name and an email address only.
 - **Menus for your app.** The app reads a menu's entries with `GET /jsonapi/menu_items/main` and
   its Bearer token. Visitors without a token can read the menu entries that point to public pages
   or to outside sites, such as Home. They never see entries that point to content.
