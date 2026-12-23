@@ -10,14 +10,14 @@
         }
     ],
     "require": {
-        "composer/installers": "^2.3",
-        "drupal/core-composer-scaffold": "^11.4.14",
-        "drupal/core-project-message": "^11.4.14",
-        "drupal/core-recipe-unpack": "^11.4.14",
-        "drupal/core-recommended": "^11.4.14",
+        "composer/installers": "^2.4",
+        "drupal/core-composer-scaffold": "^11.4.15",
+        "drupal/core-project-message": "^11.4.15",
+        "drupal/core-recipe-unpack": "^11.4.15",
+        "drupal/core-recommended": "^11.4.15",
         "drupal/jsonapi_extras": "^3.28",
         "drupal/jsonapi_menu_items": "^1.2.9",
-        "drupal/jsonapi_resources": "^1.9",
+        "drupal/jsonapi_resources": "^1.10",
         "drupal/simple_oauth": "^6.1.5",
         "drush/drush": "^13.8.1"
     },
