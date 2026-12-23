@@ -56,7 +56,10 @@ Article is the content type to start from.
   `/oauth/authorize`, `/oauth/token` (code and refresh grants) and `/oauth/userinfo`. The app
   reads the signed-in person's name from `/oauth/userinfo`.
 - **Visitors see no content.** Without a token, article, term and file lists come back empty,
-  and single items answer 403. Only the administrator creates accounts.
+  and single items answer 403.
+- **Accounts.** By default only the administrator creates accounts. The app-access skill can
+  open sign-up, with or without the administrator's approval. The sign-up form asks for a user
+  name and an email address only, and a profile picture is limited to 2 MB.
 - **Menus for your app.** The app reads a menu's entries with `GET /jsonapi/menu_items/main` and
   its Bearer token. Visitors without a token can read the menu entries that point to public pages
   or to outside sites, such as Home. They never see entries that point to content.
