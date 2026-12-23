@@ -75,7 +75,8 @@ v0.1.2 moves the database from MySQL 8.0 to 8.4. A new site needs nothing. A sit
 v0.1.1 keeps MySQL 8.0 until you pull this change. Before you pull it, save the database:
 
 1. `ddev export-db --file=db.sql.gz`
-2. `ddev delete --omit-snapshot`
+2. Delete the DDEV project, keeping the folder. This step is yours: ask the agent, and its
+   safe-delete skill gives you the command to run in your own terminal, with `--no-snapshot`.
 3. Pull v0.1.2, then `ddev start`.
 4. `ddev import-db --file=db.sql.gz`
 

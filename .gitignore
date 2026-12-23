@@ -14,3 +14,4 @@
 /web/modules/*
 !/web/modules/custom/
 /config/sync/.htaccess
+/.claude/settings.local.json

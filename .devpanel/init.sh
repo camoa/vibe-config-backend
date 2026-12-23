@@ -33,8 +33,9 @@ else
 fi
 time composer -n install --no-progress
 # Report security advisories without stopping the start.
-if ! composer -n audit --locked; then
-  echo 'WARNING: composer audit reported security advisories or abandoned packages; run composer audit'
+# Abandoned packages are ignored, as in the keep-updated skill's check.
+if ! composer -n audit --locked --abandoned=ignore; then
+  echo 'WARNING: composer audit reported security advisories; run composer audit'
 fi
 
 #== Create the private files directory.
