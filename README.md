@@ -51,8 +51,8 @@ Article is the content type to start from.
 
 - **Read-only API.** JSON:API at `/jsonapi` answers reads and refuses writes.
 - **Sign-in.** The `nextjs` client is public, has no secret, and uses the authorization code flow
-  with PKCE. Its redirect is `http://localhost:3000/api/auth/callback`, and it asks for the
-  `authenticated` scope. An access token lasts 300 seconds, a refresh token 14 days. Endpoints:
+  with PKCE. Its redirects are `http://localhost:<port>/api/auth/callback` for ports 3000 to
+  3003, so the app can run on whichever of them is free, and it asks for the `authenticated` scope. An access token lasts 300 seconds, a refresh token 14 days. Endpoints:
   `/oauth/authorize`, `/oauth/token` (code and refresh grants) and `/oauth/userinfo`. The app
   reads the signed-in person's name from `/oauth/userinfo`.
 - **Visitors see no content.** Without a token, article, term and file lists come back empty,
@@ -67,7 +67,7 @@ Article is the content type to start from.
 - **Keys and salt per site.** The first start creates this site's own OAuth signing keys in
   `private/oauth` and its own hash salt in `private/hash_salt.txt`, outside the web root. Neither
   is committed.
-- **CORS** for `http://localhost:3000`, under DDEV only, for reads (`GET` and `OPTIONS`).
+- **CORS** for `http://localhost:3000` to `http://localhost:3003`, under DDEV only, for reads (`GET` and `OPTIONS`).
 
 ## A site made from v0.1.1
 

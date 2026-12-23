@@ -5,8 +5,8 @@ parameters:
     enabled: true
     allowedHeaders: ['accept', 'content-type']
     allowedMethods: ['GET', 'OPTIONS']
-    allowedOrigins: ['http://localhost:3000']
-    allowedOriginsPatterns: ['#^http://localhost:3000$#']
+    allowedOrigins: ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002', 'http://localhost:3003']
+    allowedOriginsPatterns: ['#^http://localhost:300[0-3]$#']
     exposedHeaders: false
     maxAge: 600
     supportsCredentials: false
