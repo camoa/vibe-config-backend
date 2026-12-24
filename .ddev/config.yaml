@@ -6,8 +6,8 @@ xdebug_enabled: false
 additional_hostnames: []
 additional_fqdns: []
 database:
-    type: mysql
-    version: "8.4"
+    type: mariadb
+    version: "11.8"
 hooks:
     post-start:
         # Set up debugging.

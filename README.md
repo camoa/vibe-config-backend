@@ -44,6 +44,7 @@ The versions named here are minimums. A new site gets the latest compatible rele
 | `recipes/main-menu` | Adds the Home link to the main menu. Only the first start applies it. |
 | `recipes/oauth-client` | Creates the `nextjs` sign-in client. Every start applies it. |
 | Drush 13.8.1 or later | The command-line tool your agent uses to run the site. |
+| MariaDB 11.8, DDEV's default database | Stores the site's data. Version 11.7 and later can store the vectors that AI search needs. |
 
 Article is the content type to start from.
 
@@ -71,6 +72,21 @@ Article is the content type to start from.
   `private/oauth` and its own hash salt in `private/hash_salt.txt`, outside the web root. Neither
   is committed.
 - **CORS** for `http://localhost:3000` to `http://localhost:3003`, under DDEV only, for reads (`GET` and `OPTIONS`).
+
+## A site made from v0.1.2 or earlier
+
+v0.1.3 moves the database from MySQL 8.4 to MariaDB 11.8. A new site needs nothing. A site made
+from v0.1.2 or earlier stays on MySQL until you move it. Drupal keeps its `mysql` database driver,
+which also serves MariaDB. To move the site:
+
+1. `ddev export-db --file=db.sql.gz`, to keep a copy outside DDEV.
+2. `ddev utility migrate-database mariadb:11.8`. DDEV exports the database, switches the project
+   to MariaDB 11.8 in `.ddev/config.yaml`, then imports the database again.
+3. Check the site: `ddev drush status` and `ddev drush config:status`.
+4. Commit `.ddev/config.yaml`.
+
+Snapshots taken on MySQL do not restore on MariaDB. If the move fails, `ddev import-db
+--file=db.sql.gz` puts the data from step 1 back.
 
 ## A site made from v0.1.1
 
